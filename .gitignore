@@ -1,0 +1,19 @@
+node_modules/
+.next/
+dist/
+out/
+.env
+.env.*
+*.log
+.DS_Store
+
+# Materiais preservados somente na cópia local
+/ATUALIZACAO-002.md
+/ATUALIZACAO-003-GOOGLE.md
+/README.md
+/check.js
+/index.html
+/public/prototipo-original.html
+/public/prototipo-original.js
+/supabase/
+/tests/
