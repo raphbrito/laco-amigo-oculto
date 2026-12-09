@@ -109,7 +109,7 @@ export function ProtectedDraw({ group, people, onUpdate, onWishes, settings = fa
       <button disabled={busy || !admin.ready} onClick={draw}>{status.drawn || admin.purchased ? 'Refazer sorteio' : 'Realizar sorteio'}</button>
       <p className="fine">De 3 a 40 participantes.</p>
     </>}
-    {status.own.map(entry => {
+    {[...status.own].sort((a,b) => name(a.giver).localeCompare(name(b.giver), 'pt-BR', {sensitivity:'base',numeric:true})).map(entry => {
       const result = status.results.find(r => r.giver === entry.giver);
       return <div className="result" key={entry.giver}>
         <strong>{name(entry.giver)}</strong>
@@ -126,7 +126,7 @@ export function ProtectedDraw({ group, people, onUpdate, onWishes, settings = fa
           <label>Manter meu amigo oculto anterior<select name="recipient" required defaultValue={entry.external ?? ''}>
             <option value="">Selecione uma pessoa</option>
             {entry.external && !entry.eligible.includes(entry.external) && <option value={entry.external} disabled>Resultado anterior indisponível</option>}
-            {entry.eligible.map(id => <option key={id} value={id}>{name(id)}</option>)}
+            {people.filter(person => entry.eligible?.includes(person.id)).map(person => <option key={person.id} value={person.id}>{person.name}</option>)}
           </select></label>
           <label className="check"><input type="checkbox" name="purchased" defaultChecked={entry.carry_purchase} />Já comprei o presente deste resultado anterior</label>
           <p className="fine">Marque para que o resultado também fique protegido quando o sorteio for refeito no Laço.</p>
